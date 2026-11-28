@@ -1,0 +1,50 @@
+{%- assign post = include.post -%}
+{%- assign variant = include.variant | default: "secondary" -%}
+{%- assign cat_obj = site.data.categories | where: "name", post.category | first -%}
+{%- assign word_count = post.content | strip_html | number_of_words -%}
+{%- assign read_mins = word_count | divided_by: 220 | at_least: 1 -%}
+
+{%- assign pill_class = "category-pill" -%}
+{%- if post.category == "AI Security" -%}
+  {%- assign pill_class = "category-pill category-pill--tertiary" -%}
+{%- elsif post.category == "AI Engineering" -%}
+  {%- assign pill_class = "category-pill category-pill--secondary" -%}
+{%- endif -%}
+
+<article class="card card--{{ variant }}">
+  {%- if post.featured_image %}
+    <a class="card-media" href="{{ post.url | relative_url }}">
+      <img
+        src="{{ post.featured_image | relative_url }}"
+        alt="{{ post.featured_image_alt | default: post.title | escape }}"
+        width="1200"
+        height="675"
+        {% unless variant == "lead" %}loading="lazy"{% endunless %}
+        decoding="async">
+    </a>
+  {%- endif %}
+
+  <div class="card-body">
+    <div class="meta-row">
+      {%- if cat_obj %}
+        <a class="{{ pill_class }}" href="{{ cat_obj.url | relative_url }}">{{ post.category }}</a>
+      {%- elsif post.category %}
+        <span class="{{ pill_class }}">{{ post.category }}</span>
+      {%- endif %}
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+      <span>{{ read_mins }} min read</span>
+    </div>
+
+    {%- if variant == "lead" %}
+      <h2 class="card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    {%- else %}
+      <h3 class="card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    {%- endif %}
+
+    {%- if post.description and variant != "compact" %}
+      <p class="card-excerpt">{{ post.description }}</p>
+    {%- elsif post.description and variant == "compact" %}
+      <p class="card-excerpt">{{ post.description | truncate: 130 }}</p>
+    {%- endif %}
+  </div>
+</article>

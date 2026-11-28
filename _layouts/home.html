@@ -1,0 +1,93 @@
+---
+layout: default
+---
+{%- assign published_posts = site.posts | where_exp: "post", "post.status != 'draft'" -%}
+{%- assign featured_posts = published_posts | where: "featured", true -%}
+{%- assign lead_post = featured_posts | first | default: published_posts.first -%}
+
+<div class="edition-bar">
+  <p class="edition-statement">
+    <strong>{{ site.tagline }}</strong> {{ site.description }}
+  </p>
+  <div class="edition-links">
+    <a href="{{ '/archive/' | relative_url }}">All Issues ({{ published_posts.size }})</a>
+    <a href="{{ '/categories/' | relative_url }}">Coverage Desks</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS Feed</a>
+  </div>
+</div>
+
+{%- if lead_post %}
+<section aria-label="Featured reporting">
+  <div class="lead-grid">
+    <div>
+      {% include article-card.html post=lead_post variant="lead" %}
+    </div>
+
+    <div class="secondary-stack">
+      {%- assign secondary_count = 0 -%}
+      {%- for post in published_posts -%}
+        {%- if post.url != lead_post.url and secondary_count < 2 -%}
+          {% include article-card.html post=post variant="secondary" %}
+          {%- assign secondary_count = secondary_count | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section-block" aria-labelledby="latest-heading">
+  <div class="two-col-editorial">
+    <div>
+      <div class="section-header">
+        <h2 id="latest-heading" class="section-title">Latest Reporting</h2>
+        <a class="section-more" href="{{ '/archive/' | relative_url }}">Full archive</a>
+      </div>
+
+      <div class="feed-list">
+        {%- for post in published_posts limit: 6 -%}
+          {% include article-card.html post=post variant="compact" %}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <aside class="coverage-panel" aria-labelledby="coverage-heading">
+      <h2 id="coverage-heading">Coverage Areas</h2>
+      <ul class="coverage-list">
+        {%- for cat in site.data.categories -%}
+          {%- assign cat_posts = published_posts | where: "category", cat.name -%}
+          <li class="coverage-item">
+            <a href="{{ cat.url | relative_url }}">
+              <span class="coverage-name">{{ cat.name }} ({{ cat_posts.size }})</span>
+              <span class="coverage-desc">{{ cat.description }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </aside>
+  </div>
+</section>
+
+{%- assign research_posts = published_posts | where: "category", "AI Research" -%}
+{%- assign engineering_posts = published_posts | where: "category", "AI Engineering" -%}
+{%- if research_posts.size > 0 or engineering_posts.size > 0 %}
+<section class="section-block" aria-labelledby="desks-heading">
+  <div class="section-header">
+    <h2 id="desks-heading" class="section-title">Research and Engineering</h2>
+    <a class="section-more" href="{{ '/categories/ai-research/' | relative_url }}">View desks</a>
+  </div>
+
+  <div class="editorial-split">
+    {%- if research_posts.size > 0 -%}
+      {%- assign r_post = research_posts.first -%}
+      {% include article-card.html post=r_post variant="secondary" %}
+    {%- endif -%}
+    {%- if engineering_posts.size > 0 -%}
+      {%- assign e_post = engineering_posts.first -%}
+      {% include article-card.html post=e_post variant="secondary" %}
+    {%- endif -%}
+  </div>
+</section>
+{%- endif %}
+
+{% include newsletter.html %}

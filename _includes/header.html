@@ -1,0 +1,66 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
+      <img
+        class="brand-logo brand-logo--light"
+        src="{{ '/assets/images/inside-dev-logo.webp' | relative_url }}"
+        alt="{{ site.title }}"
+        width="132"
+        height="47"
+        decoding="async">
+      <img
+        class="brand-logo brand-logo--dark"
+        src="{{ '/assets/images/inside-dev-logo-dark.webp' | relative_url }}"
+        alt="{{ site.title }}"
+        width="132"
+        height="47"
+        decoding="async">
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        {%- for item in site.data.navigation.main %}
+          {%- assign is_current = false -%}
+          {%- if page.url == item.url or (item.url == '/' and page.url == '/index.html') -%}
+            {%- assign is_current = true -%}
+          {%- endif -%}
+          <li>
+            <a class="nav-link" href="{{ item.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+          </li>
+        {%- endfor %}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-label="Toggle navigation menu" aria-controls="mobile-nav" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+    <ul class="mobile-nav-list">
+      {%- for item in site.data.navigation.main %}
+        {%- assign is_current = false -%}
+        {%- if page.url == item.url or (item.url == '/' and page.url == '/index.html') -%}
+          {%- assign is_current = true -%}
+        {%- endif -%}
+        <li>
+          <a class="nav-link" href="{{ item.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        </li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</header>

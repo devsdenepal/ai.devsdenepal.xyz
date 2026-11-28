@@ -1,0 +1,42 @@
+title: "Inside Dev"
+tagline: "Artificial intelligence, examined."
+description: "Inside Dev is an independent AI and engineering newsletter covering research, security, compute policy, and infrastructure."
+url: "https://ai.devsdenepal.xyz"
+baseurl: ""
+lang: "en"
+timezone: "Asia/Kathmandu"
+
+permalink: /articles/:year/:month/:day/:title/
+markdown: kramdown
+highlighter: rouge
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "article"
+      author: "Inside Dev Editorial"
+      status: "published"
+  - scope:
+      path: "categories"
+    values:
+      layout: "category"
+  - scope:
+      path: "pages"
+    values:
+      layout: "page"
+
+exclude:
+  - AGENTS.md
+  - scope.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - node_modules/

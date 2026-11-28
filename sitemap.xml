@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- assign published_posts = site.posts | where_exp: "p", "p.status != 'draft'" -%}
+  {%- for post in published_posts %}
+  <url>
+    <loc>{{ site.url }}{{ site.baseurl }}{{ post.url }}</loc>
+    <lastmod>{{ post.updated | default: post.date | date_to_xmlschema }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  {%- endfor %}
+  {%- for item in site.pages %}
+    {%- if item.sitemap != false and item.url != '/robots.txt' and item.url != '/feed.xml' and item.url != '/sitemap.xml' and item.url != '/assets/css/tokens.css' and item.url != '/assets/css/main.css' %}
+    {%- assign ext = item.url | split: '.' | last -%}
+    {%- if ext != 'css' and ext != 'js' and ext != 'xml' and ext != 'txt' %}
+  <url>
+    <loc>{{ site.url }}{{ site.baseurl }}{{ item.url | replace: 'index.html', '' }}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>{% if item.url == '/' %}1.0{% else %}0.6{% endif %}</priority>
+  </url>
+    {%- endif %}
+    {%- endif %}
+  {%- endfor %}
+</urlset>

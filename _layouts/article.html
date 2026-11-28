@@ -1,0 +1,96 @@
+---
+layout: default
+---
+{%- assign cat_obj = site.data.categories | where: "name", page.category | first -%}
+{%- assign word_count = content | strip_html | number_of_words -%}
+{%- assign read_mins = word_count | divided_by: 220 | at_least: 1 -%}
+
+{%- assign pill_class = "category-pill" -%}
+{%- if page.category == "AI Security" -%}
+  {%- assign pill_class = "category-pill category-pill--tertiary" -%}
+{%- elsif page.category == "AI Engineering" -%}
+  {%- assign pill_class = "category-pill category-pill--secondary" -%}
+{%- endif -%}
+
+<article class="article-shell">
+  <header class="article-header">
+    <div class="meta-row">
+      {%- if cat_obj %}
+        <a class="{{ pill_class }}" href="{{ cat_obj.url | relative_url }}">{{ page.category }}</a>
+      {%- elsif page.category %}
+        <span class="{{ pill_class }}">{{ page.category }}</span>
+      {%- endif %}
+      <span>{{ read_mins }} min read</span>
+    </div>
+
+    <h1 class="article-title">{{ page.title }}</h1>
+
+    {%- if page.description %}
+      <p class="article-standfirst">{{ page.description }}</p>
+    {%- endif %}
+
+    <div class="article-byline">
+      <span class="article-author">{{ page.author | default: site.data.site.publisher.editorial_desk }}</span>
+      <span>Published <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></span>
+      {%- if page.updated %}
+        <span>Updated <time datetime="{{ page.updated | date: '%Y-%m-%d' }}">{{ page.updated | date: "%B %-d, %Y" }}</time></span>
+      {%- endif %}
+    </div>
+  </header>
+
+  {%- if page.featured_image %}
+    <figure class="article-hero">
+      <img
+        src="{{ page.featured_image | relative_url }}"
+        alt="{{ page.featured_image_alt | default: page.title | escape }}"
+        width="1200"
+        height="675"
+        decoding="async">
+      {%- if page.featured_image_alt %}
+        <figcaption>{{ page.featured_image_alt }}</figcaption>
+      {%- endif %}
+    </figure>
+  {%- endif %}
+
+  <div class="article-prose">
+    {{ content }}
+  </div>
+
+  <footer class="article-footer">
+    {%- if page.tags and page.tags.size > 0 %}
+      <ul class="tag-list" aria-label="Article topics">
+        {%- for tag in page.tags %}
+          <li class="tag-chip">{{ tag }}</li>
+        {%- endfor %}
+      </ul>
+    {%- endif %}
+
+    {%- if page.sources and page.sources.size > 0 %}
+      <section class="sources-box" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Primary Sources and References</h2>
+        <ol class="sources-list">
+          {%- for src in page.sources %}
+            <li>
+              <a href="{{ src.url }}" rel="noopener noreferrer">{{ src.title }}</a>
+              {%- if src.publisher %}
+                <span class="source-publisher">({{ src.publisher }})</span>
+              {%- endif %}
+            </li>
+          {%- endfor %}
+        </ol>
+      </section>
+    {%- endif %}
+  </footer>
+
+  {%- assign related_posts = site.posts | where_exp: "p", "p.url != page.url and p.status != 'draft'" -%}
+  {%- if related_posts.size > 0 %}
+    <section class="related-section" aria-labelledby="related-heading">
+      <h2 id="related-heading">More from {{ site.title }}</h2>
+      <div class="editorial-split">
+        {%- for post in related_posts limit: 2 %}
+          {% include article-card.html post=post variant="secondary" %}
+        {%- endfor %}
+      </div>
+    </section>
+  {%- endif %}
+</article>

@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Inside Dev - Centralized Design Tokens
+   All fonts, color palettes (primary, secondary, tertiary + variants),
+   typography sizes, spacing (margins/paddings), radii, and layout widths
+   are configured here for single-point customization.
+
+   Media breakpoints used across main.css:
+   - Mobile small:   max-width: 480px
+   - Tablet / nav:   max-width: 768px
+   - Desktop split:  max-width: 1024px
+   - Wide container: min-width: 1200px
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Primary Palette (Inside Dev Crimson) */
+  --color-primary: #dc2626;
+  --color-primary-hover: #b91c1c;
+  --color-primary-soft: #fef2f2;
+  --color-primary-border: #fecaca;
+  --color-on-primary: #ffffff;
+
+  /* Secondary Palette (Editorial Cobalt) */
+  --color-secondary: #1e40af;
+  --color-secondary-hover: #1e3a8a;
+  --color-secondary-soft: #eff6ff;
+  --color-secondary-border: #bfdbfe;
+  --color-on-secondary: #ffffff;
+
+  /* Tertiary Palette (Deep Slate Teal) */
+  --color-tertiary: #0f766e;
+  --color-tertiary-hover: #115e59;
+  --color-tertiary-soft: #f0fdfa;
+  --color-tertiary-border: #99f6e4;
+  --color-on-tertiary: #ffffff;
+
+  /* Surfaces & Ink (Light Mode) */
+  --color-bg: #faf9f7;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f4f2ee;
+  --color-text: #18181b;
+  --color-text-secondary: #3f3f46;
+  --color-text-muted: #52525b;
+  --color-border: #e4e2dd;
+  --color-border-strong: #d4d4d8;
+
+  /* Typography Scale */
+  --text-xs: 0.8125rem;   /* 13px */
+  --text-sm: 0.9375rem;   /* 15px */
+  --text-base: 1.0625rem; /* 17px */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: 1.5rem;      /* 24px */
+  --text-2xl: 1.875rem;   /* 30px */
+  --text-3xl: 2.375rem;   /* 38px */
+  --text-4xl: 3rem;       /* 48px */
+
+  --leading-tight: 1.18;
+  --leading-snug: 1.35;
+  --leading-body: 1.65;
+  --leading-prose: 1.72;
+
+  /* Spacing Scale (Margins & Paddings) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Container & Reading Measure */
+  --container-max: 1200px;
+  --measure-prose: 68ch;
+  --header-height: 74px;
+
+  /* Rounded Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+
+  /* Elevation & Motion */
+  --shadow-subtle: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --shadow-card: 0 2px 10px rgba(24, 24, 27, 0.07);
+  --transition-fast: 150ms ease-out;
+}
+
+[data-theme="dark"] {
+  --color-primary: #f87171;
+  --color-primary-hover: #fca5a5;
+  --color-primary-soft: #450a0a;
+  --color-primary-border: #7f1d1d;
+  --color-on-primary: #18181b;
+
+  --color-secondary: #60a5fa;
+  --color-secondary-hover: #93c5fd;
+  --color-secondary-soft: #172554;
+  --color-secondary-border: #1e3a8a;
+  --color-on-secondary: #0b1120;
+
+  --color-tertiary: #2dd4bf;
+  --color-tertiary-hover: #5eead4;
+  --color-tertiary-soft: #134e4a;
+  --color-tertiary-border: #115e59;
+  --color-on-tertiary: #042f2e;
+
+  --color-bg: #0e1014;
+  --color-surface: #161920;
+  --color-surface-subtle: #1e222b;
+  --color-text: #f4f4f5;
+  --color-text-secondary: #d4d4d8;
+  --color-text-muted: #a1a1aa;
+  --color-border: #272b36;
+  --color-border-strong: #3f4554;
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.36);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-primary: #f87171;
+    --color-primary-hover: #fca5a5;
+    --color-primary-soft: #450a0a;
+    --color-primary-border: #7f1d1d;
+    --color-on-primary: #18181b;
+
+    --color-secondary: #60a5fa;
+    --color-secondary-hover: #93c5fd;
+    --color-secondary-soft: #172554;
+    --color-secondary-border: #1e3a8a;
+    --color-on-secondary: #0b1120;
+
+    --color-tertiary: #2dd4bf;
+    --color-tertiary-hover: #5eead4;
+    --color-tertiary-soft: #134e4a;
+    --color-tertiary-border: #115e59;
+    --color-on-tertiary: #042f2e;
+
+    --color-bg: #0e1014;
+    --color-surface: #161920;
+    --color-surface-subtle: #1e222b;
+    --color-text: #f4f4f5;
+    --color-text-secondary: #d4d4d8;
+    --color-text-muted: #a1a1aa;
+    --color-border: #272b36;
+    --color-border-strong: #3f4554;
+
+    --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.36);
+  }
+}

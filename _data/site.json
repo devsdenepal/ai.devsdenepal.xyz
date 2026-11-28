@@ -1,0 +1,21 @@
+{
+  "name": "Inside Dev",
+  "domain": "ai.devsdenepal.xyz",
+  "url": "https://ai.devsdenepal.xyz",
+  "tagline": "Artificial intelligence, examined.",
+  "description": "Independent newsletter and technical publication covering AI research, security, compute policy, and engineering infrastructure.",
+  "publisher": {
+    "name": "Inside Dev",
+    "editorial_desk": "Inside Dev Editorial"
+  },
+  "contact": {
+    "status": "placeholder",
+    "address_placeholder": "editorial-address-pending.invalid",
+    "note": "Editorial contact address is configurable in _data/site.json once a production mailbox is provisioned."
+  },
+  "default_og_image": "/assets/images/og-default.webp",
+  "logo_image": "/assets/images/inside-dev-logo.webp",
+  "feed_url": "/feed.xml",
+  "sitemap_url": "/sitemap.xml",
+  "language": "en"
+}

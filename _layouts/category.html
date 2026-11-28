@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{%- assign cat_name = page.category_name | default: page.title -%}
+{%- assign cat_posts = site.posts | where: "category", cat_name | where_exp: "p", "p.status != 'draft'" -%}
+
+<section class="page-shell" aria-labelledby="category-heading">
+  <header class="page-header">
+    <h1 id="category-heading" class="page-title">{{ cat_name }}</h1>
+    {%- if page.description %}
+      <p class="page-description">{{ page.description }}</p>
+    {%- endif %}
+  </header>
+
+  {%- if cat_posts.size > 0 %}
+    <div class="feed-list">
+      {%- for post in cat_posts %}
+        {% include article-card.html post=post variant="compact" %}
+      {%- endfor %}
+    </div>
+  {%- else %}
+    <div class="empty-state">
+      <h2>No standalone dispatches filed under {{ cat_name }} yet</h2>
+      <p>Articles published across related desks remain available in the main archive while additional {{ cat_name }} reporting goes through factual review.</p>
+      <a class="btn btn-outline" href="{{ '/archive/' | relative_url }}">View all published stories</a>
+    </div>
+  {%- endif %}
+</section>
